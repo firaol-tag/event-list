@@ -1,0 +1,24 @@
+{
+  "name": "event-listing-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "server": "nodemon server.js",
+    "client": "npm run dev --prefix client",
+    "dev": "concurrently -n server,client -c yellow,cyan \"npm run server\" \"npm run client\"",
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "concurrently": "^9.2.1",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "json-web-token": "^3.2.0",
+    "multer": "^2.0.2",
+    "mysql": "^2.18.1"
+  }
+}
