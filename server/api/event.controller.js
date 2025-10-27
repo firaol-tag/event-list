@@ -49,7 +49,7 @@ module.exports = {
         console.log("Event not found");
         return res.status(404).json({ message: "Event not found" });
       }
-      console.log(results[0])
+      console.log(results[0]);
       return res.json(results[0]);
     });
   },
@@ -120,12 +120,15 @@ module.exports = {
     );
   },
   getBookedTicket: (req, res) => {
-    db.query("SELECT booking_ticket.id, events.title, events.date, events.location, booking_ticket.num_of_tickets FROM booking_ticket JOIN events ON booking_ticket.event_id = events.id", (err, results) => {
-      if (err) {
-        console.error("smth went wrong:", err);
-        return res.status(500).json("Internal server error");
+    db.query(
+      "SELECT booking_ticket.id, events.title, events.date, events.location, booking_ticket.num_of_tickets FROM booking_ticket JOIN events ON booking_ticket.event_id = events.id",
+      (err, results) => {
+        if (err) {
+          console.error("smth went wrong:", err);
+          return res.status(500).json("Internal server error");
+        }
+        return res.json(results);
       }
-      return res.json(results);
-    });
+    );
   },
 };

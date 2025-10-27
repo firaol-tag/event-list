@@ -11,7 +11,7 @@ const Header = () => {
         <div>
           <ul className="flex gap-8">
             <li>
-              <NavLink to="/events" className="hover:text-gray-300">
+              <NavLink to="/" className="hover:text-gray-300">
                 Events
               </NavLink>
             </li>
